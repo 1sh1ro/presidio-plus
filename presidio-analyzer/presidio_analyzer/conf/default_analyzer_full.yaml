@@ -127,7 +127,22 @@ recognizer_registry:
     - name: EmailRecognizer
       type: predefined
 
+    - name: ApiKeyRecognizer
+      type: predefined
+
     - name: IbanRecognizer
+      type: predefined
+
+    - name: InternalPathRecognizer
+      type: predefined
+
+    - name: InternalProjectRecognizer
+      type: predefined
+
+    - name: InternalUrlRecognizer
+      type: predefined
+
+    - name: LarkOpenIdRecognizer
       type: predefined
 
     - name: IpRecognizer

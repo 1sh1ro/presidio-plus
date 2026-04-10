@@ -12,6 +12,7 @@ from .keep import Keep
 from .mask import Mask
 from .redact import Redact
 from .replace import Replace
+from .stable_alias import StableAlias
 
 try:
     from .ahds_surrogate import AHDSSurrogate
@@ -34,6 +35,7 @@ __all__ = [
     "Custom",
     "Encrypt",
     "Decrypt",
+    "StableAlias",
     "AESCipher",
     "OperatorsFactory",
     "AHDS_AVAILABLE",

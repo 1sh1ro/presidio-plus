@@ -113,11 +113,16 @@ from .country_specific.us.us_passport_recognizer import UsPassportRecognizer
 from .country_specific.us.us_ssn_recognizer import UsSsnRecognizer
 
 # Generic recognizers
+from .generic.api_key_recognizer import ApiKeyRecognizer
 from .generic.credit_card_recognizer import CreditCardRecognizer
 from .generic.crypto_recognizer import CryptoRecognizer
 from .generic.date_recognizer import DateRecognizer
 from .generic.email_recognizer import EmailRecognizer
 from .generic.iban_recognizer import IbanRecognizer
+from .generic.internal_path_recognizer import InternalPathRecognizer
+from .generic.internal_project_recognizer import InternalProjectRecognizer
+from .generic.internal_url_recognizer import InternalUrlRecognizer
+from .generic.lark_open_id_recognizer import LarkOpenIdRecognizer
 from .generic.ip_recognizer import IpRecognizer
 from .generic.mac_recognizer import MacAddressRecognizer
 from .generic.phone_recognizer import PhoneRecognizer
@@ -142,6 +147,7 @@ from .third_party.basic_langextract_recognizer import BasicLangExtractRecognizer
 from .third_party.langextract_recognizer import LangExtractRecognizer
 
 PREDEFINED_RECOGNIZERS = [
+    "ApiKeyRecognizer",
     "PhoneRecognizer",
     "CreditCardRecognizer",
     "CryptoRecognizer",
@@ -149,6 +155,10 @@ PREDEFINED_RECOGNIZERS = [
     "EmailRecognizer",
     "IpRecognizer",
     "IbanRecognizer",
+    "InternalPathRecognizer",
+    "InternalProjectRecognizer",
+    "InternalUrlRecognizer",
+    "LarkOpenIdRecognizer",
     "MedicalLicenseRecognizer",
     "UrlRecognizer",
 ]
@@ -160,12 +170,17 @@ NLP_RECOGNIZERS = {
 }
 
 __all__ = [
+    "ApiKeyRecognizer",
     "AbaRoutingRecognizer",
     "CreditCardRecognizer",
     "CryptoRecognizer",
     "DateRecognizer",
     "EmailRecognizer",
     "IbanRecognizer",
+    "InternalPathRecognizer",
+    "InternalProjectRecognizer",
+    "InternalUrlRecognizer",
+    "LarkOpenIdRecognizer",
     "IpRecognizer",
     "NhsRecognizer",
     "MedicalLicenseRecognizer",

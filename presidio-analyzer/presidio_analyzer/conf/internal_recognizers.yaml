@@ -1,0 +1,43 @@
+supported_languages:
+  - en
+global_regex_flags: 26
+
+recognizers:
+  - name: ApiKeyRecognizer
+    type: predefined
+
+  - name: InternalPathRecognizer
+    type: predefined
+
+  - name: InternalProjectRecognizer
+    type: predefined
+    supported_languages:
+      - language: en
+        context:
+          - project
+          - repo
+          - repository
+          - service
+          - application
+          - jira
+          - ticket
+          - issue
+          - epic
+          - namespace
+          - cluster
+
+  - name: InternalUrlRecognizer
+    type: predefined
+
+  - name: LarkOpenIdRecognizer
+    type: predefined
+
+  - name: Company internal project names
+    type: custom
+    supported_language: en
+    supported_entity: INTERNAL_PROJECT
+    deny_list:
+      # Replace these example values with your real internal project or repo names.
+      - atlas-core
+      - payments-risk
+      - phoenix
