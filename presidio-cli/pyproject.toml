@@ -30,6 +30,7 @@ dependencies = [
 
 [project.scripts]
 presidio = "presidio_cli.cli:run"
+presidio-pass2-jsonl = "presidio_cli.jsonl_redactor_cli:run"
 
 
 [tool.poetry.group.dev.dependencies]

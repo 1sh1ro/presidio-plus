@@ -96,3 +96,56 @@ def test_run_with_stdin(mocker):
         with mocker.patch("sys.stdin", StringIO("Example input")):
             cli.run()
     ec.assert_called_once_with(0)
+
+
+def test_run_pass2_jsonl_cli(temp_workspace, monkeypatch):
+    from pathlib import Path
+
+    from presidio_cli.jsonl_redactor import Pass2FileSummary, Pass2Summary
+    from presidio_cli.jsonl_redactor_cli import run
+
+    captured = {}
+
+    def _run_pass2_redaction(**kwargs):
+        captured.update(kwargs)
+        output_dir = Path(kwargs["output_dir"]).resolve()
+        output_dir.mkdir(parents=True, exist_ok=True)
+        manifest_path = Path(kwargs["manifest_path"]).resolve()
+        report_path = Path(kwargs["report_path"]).resolve()
+        manifest_path.write_text("{}\n", encoding="utf-8")
+        report_path.write_text("{}\n", encoding="utf-8")
+        return Pass2Summary(
+            input_path=Path(kwargs["input_path"]).resolve(),
+            output_dir=output_dir,
+            manifest_path=manifest_path,
+            report_path=report_path,
+            files=[
+                Pass2FileSummary(
+                    source_path=Path(temp_workspace) / "sample.jsonl",
+                    output_path=output_dir / "sample.jsonl",
+                    total_lines=1,
+                    modified_lines=1,
+                )
+            ],
+        )
+
+    monkeypatch.setattr(
+        "presidio_cli.jsonl_redactor_cli.run_pass2_redaction",
+        _run_pass2_redaction,
+    )
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "presidio-pass2-jsonl",
+            "--input",
+            temp_workspace,
+            "--output-dir",
+            os.path.join(temp_workspace, "redacted-pass2"),
+        ],
+    )
+
+    run()
+
+    assert Path(captured["input_path"]).resolve() == Path(temp_workspace).resolve()
+    assert Path(captured["manifest_path"]).name == "manifest.pass2.json"
+    assert Path(captured["report_path"]).name == "secondary_redaction_report.json"
